@@ -25,6 +25,7 @@ import styles from "./mapLeaflet.module.css";
 import MapillaryViewer from "./MapillaryViewer.js";
 import { isMobile } from "../utils/browser";
 import MapPrinter from "./mapPrinter";
+import config from "../config";
 
 const MAX_DISTANCE_TO_RESTROOM = 500;
 
@@ -419,12 +420,12 @@ class MapLeaflet extends React.Component {
   }
 
   initializeMap() {
-    const apikey = process.env.REACT_APP_DIGITRANSIT_APIKEY
-      ? `?digitransit-subscription-key=${process.env.REACT_APP_DIGITRANSIT_APIKEY}`
+    const apikey = config.DIGITRANSIT_APIKEY
+      ? `?digitransit-subscription-key=${config.DIGITRANSIT_APIKEY}`
       : "";
 
     const digitransitTileLayer = L.tileLayer(
-      `${process.env.REACT_APP_DIGITRANSIT_URL}/map/v3/hsl-map/{z}/{x}/{y}{retina}.png${apikey}`,
+      `${config.DIGITRANSIT_URL}/map/v3/hsl-map/{z}/{x}/{y}{retina}.png${apikey}`,
       {
         maxZoom: 19,
         tileSize: 512,

@@ -3,7 +3,7 @@
   flex-direction: column;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .root {
     flex-direction: row;
   }
@@ -35,18 +35,19 @@
   width: 30px;
   height: 4px;
   border-radius: 2px;
-  background-color: #cccccc;
+  background-color: #ccc;
   display: block;
   z-index: 2;
   margin: auto;
   position: relative;
   top: -65px;
 }
+
 .contentContainer {
   position: relative;
   transition: 0.5s;
   top: -80px;
-  box-shadow: 0 -10px 10px -10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 -10px 10px -10px rgb(0 0 0 / 30%);
   border-radius: 15px 15px 0 0;
   padding-top: 15px;
   background-color: #eef1f3;

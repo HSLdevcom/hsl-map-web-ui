@@ -1,42 +1,40 @@
-FROM node:22-alpine as builder
+FROM hsldevcom/infodevops-docker-base-images:1.1.0-24-node AS builder
 
-ENV WORK /opt/driver-instructions
+ENV WORK=/opt/driver-instructions
 
-RUN apk add --no-cache git openssh-client
-
-# Create app directory
 RUN mkdir -p ${WORK}
 WORKDIR ${WORK}
 
 # Install app dependencies
-COPY package.json yarn.lock ${WORK}
-RUN yarn
+COPY package.json package-lock.json ${WORK}/
+RUN npm ci
 
 # Bundle app source
 COPY . ${WORK}
 
+# Build-time defaults. The runtime config (scripts/generateConfig.js) overrides them per environment.
 ARG BUILD_ENV=prod
 COPY .env.${BUILD_ENV} ${WORK}/.env.production
 
-# Apikey for Digitransit maps
-ARG DIGITRANSIT_APIKEY
-ENV REACT_APP_DIGITRANSIT_APIKEY=${DIGITRANSIT_APIKEY}
-
-RUN yarn build
+RUN npm run build
 
 # The actual image comes here
 
-FROM node:22-alpine as server
+FROM hsldevcom/infodevops-docker-base-images:1.1.0-24-node AS production
 
-ENV WORK /opt/driver-instructions
+ENV WORK=/opt/driver-instructions
 
-# Create app directory
-RUN mkdir -p ${WORK}
+RUN npm install -g serve@^14.2.0 && npm cache clean --force
+
+RUN mkdir -p ${WORK} && chown node:node ${WORK}
 WORKDIR ${WORK}
+USER node
 
-# Install serve
-RUN yarn global add serve@^14.2.0
+COPY --chown=node:node --from=builder ${WORK}/build build/
+COPY --chown=node:node scripts/generateConfig.js scripts/
+COPY --chown=node:node .env.dev .env.stage .env.prod env/
 
-COPY --from=builder /opt/driver-instructions/build build/
+EXPOSE 3000
 
-CMD ["serve", "-s", "-l", "3000", "build/"]
+# APP_ENV=dev|stage|prod picks env/.env.<APP_ENV>; REACT_APP_* and DIGITRANSIT_APIKEY override it.
+CMD ["tini", "--", "sh", "-c", "node scripts/generateConfig.js && exec serve -s -l 3000 build/"]

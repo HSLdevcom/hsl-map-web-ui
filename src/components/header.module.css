@@ -28,7 +28,7 @@
 .sectionTitleMobile {
   display: flex;
   font-size: 1.3em;
-  margin: 0px;
+  margin: 0;
   margin-left: 20px;
   align-items: center;
 }

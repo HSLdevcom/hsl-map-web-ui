@@ -16,7 +16,7 @@
   height: calc(100vh - 55px);
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .root {
     height: calc(100vh - 100px);
   }
@@ -57,7 +57,7 @@
   border: none;
   border-radius: 4px;
   cursor: pointer;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 65%);
 }
 
 .controlButton img {

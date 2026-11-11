@@ -10,7 +10,7 @@
 }
 
 .root p {
-  margin: 0 0 0 0;
+  margin: 0;
   text-align: start;
 }
 
@@ -75,7 +75,7 @@
   float: right;
 }
 
-@media (min-width: 400px) {
+@media (width >= 400px) {
   .textDuration {
     display: flex;
   }
@@ -96,7 +96,7 @@
 
 @media print {
   .root {
-    margin: 0px;
+    margin: 0;
     padding: 3px;
     border-bottom: 1px solid gray;
   }

@@ -1,4 +1,5 @@
 import * as turf from "@turf/turf";
+import config from "../config";
 
 const IMAGE_COMPASS_ANGLE_THRESHOLD = 20;
 
@@ -89,7 +90,7 @@ export async function getClosestMapillaryImage({ lat, lng, selectedRoutes }) {
     method: "GET",
     contentType: "application/json",
     headers: {
-      Authorization: `Bearer ${process.env.REACT_APP_MAPILLARY_CLIENT_TOKEN}`,
+      Authorization: `Bearer ${config.MAPILLARY_CLIENT_TOKEN}`,
     },
   };
 

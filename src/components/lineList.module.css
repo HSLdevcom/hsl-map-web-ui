@@ -27,7 +27,7 @@
 
 .divContainer:hover {
   border-radius: 5px;
-  background-color: rgb(0, 122, 201, 0.2);
+  background-color: rgb(0 122 201 / 20%);
   transition: 0.2s;
 }
 
@@ -36,6 +36,6 @@
   border-radius: 5px;
   margin: 5px;
   padding: 3px 3px 3px 7px;
-  background-color: rgb(0, 122, 201, 0.5);
+  background-color: rgb(0 122 201 / 50%);
   transition: 0.2s;
 }

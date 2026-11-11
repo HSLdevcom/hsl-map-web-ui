@@ -9,9 +9,10 @@ import ServerMessage from "./serverMessage";
 import ErrorPage from "./errorPage";
 import style from "./app.module.css";
 import LineStore from "../stores/lineStore";
+import config from "../config";
 
 const client = new ApolloClient({
-  link: new HttpLink({ uri: process.env.REACT_APP_GRAPHQL_URL }),
+  link: new HttpLink({ uri: config.GRAPHQL_URL }),
   cache: new InMemoryCache(),
 });
 

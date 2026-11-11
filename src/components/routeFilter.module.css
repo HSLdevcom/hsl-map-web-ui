@@ -5,8 +5,8 @@
 }
 
 .filterContainerFullScreen {
-  background-color: rgba(255, 255, 255, 0.7);
-  padding: 10px 20px 10px 20px;
+  background-color: rgb(255 255 255 / 70%);
+  padding: 10px 20px;
 }
 
 .filterContainerHideFilter {
@@ -14,7 +14,7 @@
 }
 
 .filterContainerHideFilter > button {
-  padding: 10px 20px 10px 20px;
+  padding: 10px 20px;
   overflow: hidden;
 }
 

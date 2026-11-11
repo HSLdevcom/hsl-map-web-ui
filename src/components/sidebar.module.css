@@ -10,14 +10,14 @@
 
 .addLineTitleContainer {
   display: flex;
-  background-color: rgb(0, 109, 182);
-  border: solid 1px rgb(0, 109, 182);
+  background-color: rgb(0 109 182);
+  border: solid 1px rgb(0 109 182);
   justify-content: space-between;
   padding: 10px;
   border-radius: 10px;
   transition: 0.2s;
   height: 30px;
-  margin: 10px 5px 10px 5px;
+  margin: 10px 5px;
   cursor: pointer;
 }
 
@@ -36,13 +36,12 @@
 }
 
 .addLineTitleExpanded {
-  color: rgb(0, 109, 182);
+  color: rgb(0 109 182);
 }
 
 .sideBarLineList {
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 10px 5px 0px 5px;
+  overflow: hidden auto;
+  padding: 10px 5px 0;
   height: 500px;
 }
 
@@ -52,9 +51,10 @@
 }
 
 .hidden {
-  height: 0px;
-  padding-top: 0px;
-  padding-bottom: 0px;
+  display: none;
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
   overflow: hidden;
 }
 
@@ -74,7 +74,6 @@
   color: #fff;
   text-align: center;
   font-size: 1rem;
-  border-radius: 0;
   background-color: var(--busBlue);
   cursor: pointer;
   display: flex;
@@ -95,7 +94,7 @@
 }
 
 .buttonHidden {
-  height: 0px;
+  height: 0;
   opacity: 0;
 }
 
@@ -106,7 +105,7 @@
 }
 
 .dropdownButtonExpanded {
-  stroke: rgb(0, 109, 182);
+  stroke: rgb(0 109 182);
   cursor: pointer;
   font-size: 30px;
 }
@@ -116,11 +115,11 @@
 }
 
 .button:hover {
-  background-color: rgb(0, 109, 182);
+  background-color: rgb(0 109 182);
 }
 
 .elementContainer {
-  padding: 20px 10px 20px 10px;
+  padding: 20px 10px;
 }
 
 .headerContainer {
@@ -141,7 +140,7 @@
 
 .icon:hover {
   transition: 0.1s;
-  stroke: rgb(0, 110, 184);
+  stroke: rgb(0 110 184);
   cursor: pointer;
 }
 
@@ -180,16 +179,13 @@
 .slider {
   position: absolute;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: lightGray;
+  inset: 0;
+  background-color: lightgray;
   transition: 0.4s;
   border-radius: 30px;
 }
 
-.slider:before {
+.slider::before {
   position: absolute;
   content: "";
   height: 26px;
@@ -201,13 +197,12 @@
   border-radius: 50%;
 }
 
-input:checked + .slider:before {
+input:checked + .slider::before {
   transform: translateX(26px);
 }
 
 .tabGroup {
   border-radius: 6px;
-  padding-top: 0;
   margin-left: 0.5rem;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -220,7 +215,7 @@ input:checked + .slider:before {
 }
 
 .tabDiv {
-  background-color: #dddddd;
+  background-color: #ddd;
   max-width: 333px;
   height: 2.4em;
   border-radius: 6px;
@@ -231,7 +226,7 @@ input:checked + .slider:before {
   height: 2.4em;
   display: inline;
   width: 45%;
-  padding: 0.5rem 3rem 0.5rem 3rem;
+  padding: 0.5rem 3rem;
   font-size: 0.92rem;
   border-radius: 6px;
   cursor: pointer;
@@ -266,13 +261,7 @@ input:checked + .slider:before {
   margin-left: 2rem;
 }
 
-.loadingText {
-  opacity: 0.8;
-  margin-top: 2rem;
-  margin-left: 2rem;
-}
-
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .root {
     overflow-y: auto;
     min-width: 400px;
@@ -285,14 +274,11 @@ input:checked + .slider:before {
   }
 }
 
-.hidden {
-  display: none;
-}
 @media print {
   .noPrint,
   .addLineTitleContainer {
     visibility: hidden;
-    height: 0px;
+    height: 0;
     margin: 0;
     padding: 0;
   }

@@ -1,5 +1,4 @@
 import React from "react";
-import classNames from "classnames";
 import dayjs from "dayjs";
 import { first } from "lodash";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -15,6 +14,7 @@ import {
   mapSelectionToBbox,
   mapSelectionToMeterPerPixelRatio,
 } from "../utils/geom-utils";
+import config from "../config";
 
 const DOCUMENT_SIZES = {
   A4: {
@@ -34,14 +34,14 @@ const DOCUMENT_SIZES = {
 const getHSLStyle = (selectedRoutes, date) => {
   const printRoutes = selectedRoutes.length > 0 ? true : false;
   return generateStyle({
-    sourcesUrl: process.env.REACT_APP_DIGITRANSIT_URL,
+    sourcesUrl: config.DIGITRANSIT_URL,
     // Add parameter if apikey was given
-    ...(process.env.REACT_APP_DIGITRANSIT_URL && {
+    ...(config.DIGITRANSIT_URL && {
       queryParams: [
         {
-          url: process.env.REACT_APP_DIGITRANSIT_URL,
+          url: config.DIGITRANSIT_URL,
           name: "digitransit-subscription-key",
-          value: process.env.REACT_APP_DIGITRANSIT_APIKEY,
+          value: config.DIGITRANSIT_APIKEY,
         },
       ],
     }),
@@ -203,7 +203,7 @@ class MapPrinter extends React.Component {
     };
 
     try {
-      const response = await fetch(process.env.REACT_APP_MAP_GENERATOR_URL, {
+      const response = await fetch(config.MAP_GENERATOR_URL, {
         method: "POST",
         mode: "cors",
         body: JSON.stringify({
@@ -310,7 +310,7 @@ class MapPrinter extends React.Component {
         </div>
         <div className={styles.divider} />
         <button
-          className={classNames(styles.printButton, { [styles.disabled]: !fetching })}
+          className={styles.printButton}
           disabled={fetching}
           onClick={(e) => this.onPrint(e)}>
           {fetching ? (

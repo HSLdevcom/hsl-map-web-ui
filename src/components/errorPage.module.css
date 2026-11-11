@@ -52,9 +52,7 @@
   transition: 0.2s;
   text-align: center;
   border-radius: 5px;
-
   -webkit-touch-callout: none; /* iOS Safari */
-  -webkit-user-select: none; /* Safari */
   user-select: none;
 }
 

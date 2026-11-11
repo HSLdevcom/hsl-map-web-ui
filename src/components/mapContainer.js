@@ -8,6 +8,7 @@ import Map from "./map";
 import dayjs from "dayjs";
 
 import { parseLineNumber, parseTransportType } from "../utils/lineDataUtils";
+import config from "../config";
 
 const lineQuery = gql`
   query lineQuery($id: String!, $dateBegin: Date!, $dateEnd: Date!) {
@@ -182,7 +183,7 @@ class MapContainer extends Component {
     const alertQueryParams = this.getAlertQueryParams(linesArray);
     try {
       const lineAlertsArray = await fetch(
-        `${process.env.REACT_APP_SERVER_URL}/alerts?${alertQueryParams}`
+        `${config.SERVER_URL}/alerts?${alertQueryParams}`
       ).then((res) => res.json());
       const alerts = await Promise.all(lineAlertsArray);
       this.setState({ isLoading: false });

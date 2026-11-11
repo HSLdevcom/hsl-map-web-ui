@@ -1,5 +1,5 @@
 .outline {
-  padding: 1rem 0 1rem 0;
+  padding: 1rem 0;
   border-bottom: 1px solid lightgray;
 }
 
@@ -10,7 +10,7 @@
 
 .link {
   font-size: 0.8rem;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
   cursor: pointer;
   color: var(--busBlue);
 }

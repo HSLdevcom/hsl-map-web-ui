@@ -2,6 +2,7 @@ import React from "react";
 import dayjs from "dayjs";
 import styles from "./serverMessage.module.css";
 import Info from "../icons/Info";
+import config from "../config";
 
 class ServerMessage extends React.Component {
   constructor(props) {
@@ -16,7 +17,7 @@ class ServerMessage extends React.Component {
 
   fetchMessage = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_SERVER_URL}/UIMessages`);
+      const response = await fetch(`${config.SERVER_URL}/UIMessages`);
       return await response.json();
     } catch (e) {
       console.log(e);

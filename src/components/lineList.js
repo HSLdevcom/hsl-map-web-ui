@@ -155,8 +155,8 @@ const LineList = (props) => {
             isSelected(line)
               ? styles.divContainerSelected
               : props.isMobile
-              ? styles.divContainerMobile
-              : styles.divContainer
+                ? styles.divContainerMobile
+                : styles.divContainer
           }
           key={index}
           onClick={() => handleClick(line)}>

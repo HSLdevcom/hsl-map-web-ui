@@ -1,6 +1,14 @@
 .git
+.github
 .gitignore
 build
 node_modules
 .env
+.env*.local
 docs
+test
+coverage
+lcov.info
+junit.xml
+AGENTS.md
+CLAUDE.md

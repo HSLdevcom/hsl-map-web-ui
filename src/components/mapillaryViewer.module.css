@@ -28,7 +28,7 @@ div[class~="mapillary-attribution-date"] {
 
 .closeButton {
   position: absolute;
-  right: 0px;
+  right: 0;
   padding: 3px;
   cursor: pointer;
 }

@@ -4,6 +4,7 @@ import { FiXCircle } from "react-icons/fi";
 import { observer } from "mobx-react";
 import { getClosestMapillaryImage } from "../utils/mapUtils";
 import styles from "./mapillaryViewer.module.css";
+import config from "../config";
 
 const MapillaryViewer = observer(
   ({ location, elementId, onNavigation, className, onCloseViewer, selectedRoutes }) => {
@@ -27,7 +28,7 @@ const MapillaryViewer = observer(
       if (currentMly) {
         return;
       }
-      const accessToken = process.env.REACT_APP_MAPILLARY_CLIENT_TOKEN;
+      const accessToken = config.MAPILLARY_CLIENT_TOKEN;
       const viewerOptions = {
         accessToken,
         container: elementId,
