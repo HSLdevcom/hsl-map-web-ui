@@ -102,8 +102,8 @@
     ]
   },
   "devDependencies": {
-    "eslint": "8.57.0",
-    "eslint-config-prettier": "^8.8.0",
+    "eslint": "10.10.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-config-react-app": "^7.0.1",
     "eslint-plugin-prettier": "^5.0.0",
     "prettier": "^3.0.0"
