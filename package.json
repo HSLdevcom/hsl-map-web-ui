@@ -15,7 +15,7 @@
     "bfj": "8.0.0",
     "classnames": "^2.2.6",
     "dayjs": "^1.10.7",
-    "graphql": "^16.7.1",
+    "graphql": "^17.0.2",
     "hsl-map-style": "https://github.com/HSLdevcom/hsl-map-style",
     "jsonpath-plus": "^10.0.0",
     "leaflet": "^1.9.4",
