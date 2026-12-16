@@ -23,7 +23,7 @@
     "lodash": "^4.18.1",
     "mapillary-js": "^4.0.0",
     "mobx": "^6.9.0",
-    "mobx-react": "^7.6.0",
+    "mobx-react": "^10.0.2",
     "prop-types": "^15.7.2",
     "qs": "^6.9.4",
     "react": "^18.2.0",
