@@ -10,7 +10,7 @@
     "@apollo/client": "^3.7.17",
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
-    "@mui/material": "^5.13.7",
+    "@mui/material": "^9.4.0",
     "@turf/turf": "^6.5.0",
     "bfj": "8.0.0",
     "classnames": "^2.2.6",
