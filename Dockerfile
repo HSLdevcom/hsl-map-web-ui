@@ -1,4 +1,4 @@
-FROM hsldevcom/infodevops-docker-base-images:1.1.0-24-node AS builder
+FROM hsldevcom/infodevops-docker-base-images:1-24-node AS builder
 
 ENV WORK=/opt/driver-instructions
 
@@ -20,7 +20,7 @@ RUN npm run build
 
 # The actual image comes here
 
-FROM hsldevcom/infodevops-docker-base-images:1.1.0-24-node AS production
+FROM hsldevcom/infodevops-docker-base-images:1-24-node AS production
 
 ENV WORK=/opt/driver-instructions
 
